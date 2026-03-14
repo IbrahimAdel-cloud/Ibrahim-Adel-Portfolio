@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim Adel — Designer & Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0e0d0c;
+  --off-white: #f4f1ec;
+  --warm-gray: #e2ddd6;
+  --mid: #8a8480;
+  --light: #b8b2aa;
+  --accent: #a07850;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--off-white);color:var(--black);font-family:var(--sans);overflow-x:hidden;}
+img{display:block;width:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--off-white);}
+::-webkit-scrollbar-thumb{background:var(--accent);}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;
+  background:rgba(244,241,236,0.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+}
+.nav-name{
+  font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:0.02em;
+}
+.nav-menu{display:flex;gap:32px;list-style:none;}
+.nav-menu a{
+  font-size:11px;letter-spacing:0.13em;text-transform:uppercase;
+  color:var(--mid);transition:color 0.2s;
+}
+.nav-menu a:hover{color:var(--black);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:20px;height:1px;background:var(--black);transition:all 0.3s;}
+
+/* mobile nav */
+.mobile-nav{
+  display:none;position:fixed;inset:0;z-index:199;
+  background:var(--off-white);
+  flex-direction:column;align-items:center;justify-content:center;gap:40px;
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:var(--serif);font-size:36px;font-weight:300;color:var(--black);}
+
+/* ── HERO ── */
+#home{
+  min-height:100vh;padding-top:60px;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 60px 80px 80px;
+}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:20px;
+  opacity:0;animation:up 0.7s 0.2s forwards;
+}
+.hero-title{
+  font-family:var(--serif);font-size:clamp(44px,5.5vw,76px);
+  font-weight:300;line-height:1.08;letter-spacing:-0.01em;
+  opacity:0;animation:up 0.7s 0.4s forwards;
+}
+.hero-title em{font-style:italic;color:var(--accent);}
+.hero-line{
+  width:36px;height:1px;background:var(--accent);
+  margin:28px 0;opacity:0;animation:up 0.7s 0.55s forwards;
+}
+.hero-bio{
+  font-size:14px;font-weight:300;color:var(--mid);
+  max-width:360px;line-height:1.85;
+  opacity:0;animation:up 0.7s 0.65s forwards;
+}
+.hero-tags{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;
+  opacity:0;animation:up 0.7s 0.75s forwards;
+}
+.tag{
+  font-size:10px;letter-spacing:0.09em;text-transform:uppercase;
+  padding:5px 13px;border:1px solid rgba(0,0,0,0.14);
+  color:var(--black);
+}
+.hero-btns{
+  display:flex;align-items:center;gap:20px;margin-top:44px;
+  opacity:0;animation:up 0.7s 0.9s forwards;
+}
+.btn{
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  padding:13px 30px;border:1px solid var(--black);
+  background:var(--black);color:var(--off-white);
+  transition:all 0.22s;cursor:pointer;
+}
+.btn:hover{background:transparent;color:var(--black);}
+.btn-ghost{
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--mid);border-bottom:1px solid transparent;
+  padding-bottom:2px;transition:all 0.22s;
+}
+.btn-ghost:hover{color:var(--black);border-bottom-color:var(--black);}
+
+.hero-right{
+  position:relative;overflow:hidden;
+  opacity:0;animation:fadeIn 1s 0.3s forwards;
+  background:#1a1714;
+}
+.hero-right img{height:100%;object-fit:cover;}
+.hero-right .no-img{
+  height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(145deg,#1a1714,#2a2118);
+}
+.no-img p{
+  font-family:var(--serif);font-style:italic;
+  font-size:13px;color:rgba(255,255,255,0.25);
+  text-align:center;max-width:200px;line-height:1.7;
+}
+.no-img .frame{
+  width:48px;height:48px;
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* scroll hint */
+.scroll-hint{
+  position:absolute;bottom:28px;left:56px;
+  display:flex;align-items:center;gap:10px;
+  opacity:0;animation:up 0.7s 1.3s forwards;
+}
+.scroll-hint span{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--light);}
+.scroll-line{width:40px;height:1px;background:var(--accent);}
+
+/* ── SECTION HEADER ── */
+.sec{padding:90px 80px;}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:52px;}
+.sec-num{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--accent);}
+.sec-title{font-family:var(--serif);font-size:clamp(30px,3.5vw,46px);font-weight:300;}
+.sec-rule{flex:1;height:1px;background:var(--warm-gray);}
+
+/* ── PROJECTS ── */
+#projects{padding:90px 80px;background:var(--off-white);}
+
+.cat-block{margin-bottom:72px;}
+.cat-label{
+  display:flex;align-items:center;gap:12px;
+  font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:18px;
+}
+.cat-label::after{content:'';flex:1;height:1px;background:var(--warm-gray);max-width:160px;}
+.cat-desc{
+  font-size:13px;color:var(--mid);max-width:560px;
+  line-height:1.8;margin-bottom:24px;font-weight:300;
+}
+
+.grid{display:grid;gap:3px;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.g-feature{grid-template-columns:2fr 1fr 1fr;}
+
+.pcard{position:relative;overflow:hidden;background:#111;cursor:pointer;}
+.pcard .thumb{
+  aspect-ratio:4/3;width:100%;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+  transition:transform 0.55s ease;
+}
+.pcard:hover .thumb{transform:scale(1.05);}
+.pcard .thumb.tall{aspect-ratio:3/4;}
+.pcard .thumb.wide{aspect-ratio:16/7;}
+
+/* placeholder tones */
+.t-arch{background:linear-gradient(140deg,#1c1a18,#2c2418);}
+.t-exhib{background:linear-gradient(140deg,#161820,#1e2135);}
+.t-out{background:linear-gradient(140deg,#141a14,#1c2419);}
+.t-prod{background:linear-gradient(140deg,#1a1714,#28201a);}
+.t-rec{background:linear-gradient(140deg,#141914,#192219);}
+
+.pcard .thumb svg{opacity:0.18;}
+.pcard .thumb .ph-label{
+  font-family:var(--serif);font-style:italic;font-size:11px;
+  color:rgba(255,255,255,0.2);text-align:center;padding:0 16px;
+}
+
+.pcard .overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,transparent 55%);
+  opacity:0;transition:opacity 0.35s;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:20px;
+}
+.pcard:hover .overlay{opacity:1;}
+.overlay .o-cat{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+.overlay .o-name{font-family:var(--serif);font-size:17px;font-weight:300;color:#fff;line-height:1.3;}
+.overlay .o-loc{font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px;}
+
+/* caption under card (always visible) */
+.pcap{padding:11px 0 4px;}
+.pcap .c-name{font-family:var(--serif);font-size:15px;font-weight:400;color:var(--black);}
+.pcap .c-sub{font-size:11px;color:var(--mid);margin-top:2px;}
+
+/* ── ABOUT ── */
+#about{
+  padding:90px 80px;
+  background:#111;
+  color:var(--off-white);
+}
+#about .sec-title{color:var(--off-white);}
+#about .sec-rule{background:rgba(255,255,255,0.1);}
+#about .sec-num{color:var(--accent);}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+
+.about-photo{
+  aspect-ratio:3/4;background:#1e1c18;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+  position:relative;overflow:hidden;
+}
+.about-photo img{position:absolute;inset:0;height:100%;object-fit:cover;}
+.about-photo .ph-frame{
+  width:56px;height:56px;border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.about-photo p{
+  font-family:var(--serif);font-style:italic;font-size:12px;
+  color:rgba(255,255,255,0.2);text-align:center;max-width:160px;
+}
+
+.about-text .role{
+  font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:18px;
+}
+.about-text h2{
+  font-family:var(--serif);font-size:clamp(28px,3vw,42px);font-weight:300;
+  color:var(--off-white);line-height:1.15;margin-bottom:28px;
+}
+.about-text p{
+  font-size:14px;font-weight:300;color:rgba(255,255,255,0.55);
+  line-height:1.9;margin-bottom:16px;
+}
+
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:rgba(255,255,255,0.07);
+  margin-top:36px;
+}
+.stat{
+  padding:20px;background:#111;
+}
+.stat .s-num{
+  font-family:var(--serif);font-size:36px;font-weight:300;
+  color:var(--off-white);line-height:1;
+}
+.stat .s-label{
+  font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--mid);margin-top:6px;
+}
+
+.skills-row{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;
+}
+.skill-tag{
+  font-size:10px;letter-spacing:0.08em;text-transform:uppercase;
+  padding:5px 12px;border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.45);
+}
+
+.award-block{
+  margin-top:32px;padding:20px;
+  border-left:2px solid var(--accent);
+  background:rgba(160,120,80,0.07);
+}
+.award-block .a-year{font-size:11px;color:var(--accent);letter-spacing:0.08em;margin-bottom:6px;}
+.award-block .a-text{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;font-weight:300;}
+
+/* ── CONTACT ── */
+#contact{
+  padding:90px 80px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;
+}
+.contact-left .sec-head{margin-bottom:24px;}
+.contact-left p{
+  font-size:14px;color:var(--mid);line-height:1.85;
+  font-weight:300;max-width:380px;margin-bottom:36px;
+}
+.contact-links{display:flex;flex-direction:column;gap:0;}
+.clink{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;border-bottom:1px solid var(--warm-gray);
+  transition:all 0.2s;
+}
+.clink:hover .cl-label{color:var(--accent);}
+.clink:hover .cl-arrow{transform:translateX(4px);}
+.cl-type{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--light);margin-bottom:3px;}
+.cl-label{font-size:14px;color:var(--black);transition:color 0.2s;font-weight:400;}
+.cl-arrow{font-size:16px;color:var(--accent);transition:transform 0.2s;}
+
+.contact-right{
+  background:var(--black);padding:48px;
+}
+.contact-right h3{
+  font-family:var(--serif);font-size:26px;font-weight:300;
+  color:var(--off-white);margin-bottom:28px;
+}
+.form-group{margin-bottom:20px;}
+.form-group label{
+  display:block;font-size:10px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--mid);margin-bottom:8px;
+}
+.form-group input,
+.form-group textarea{
+  width:100%;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:12px 14px;color:var(--off-white);
+  font-family:var(--sans);font-size:13px;
+  outline:none;transition:border-color 0.2s;resize:none;
+}
+.form-group input:focus,
+.form-group textarea:focus{border-color:var(--accent);}
+.form-group textarea{height:100px;}
+.form-submit{
+  width:100%;background:var(--accent);border:none;
+  color:#fff;font-family:var(--sans);font-size:11px;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:14px;cursor:pointer;transition:opacity 0.2s;
+}
+.form-submit:hover{opacity:0.85;}
+
+/* ── FOOTER ── */
+footer{
+  padding:28px 80px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--warm-gray);
+  background:var(--off-white);
+}
+.footer-name{font-family:var(--serif);font-size:15px;color:var(--black);}
+.footer-copy{font-size:11px;color:var(--light);letter-spacing:0.06em;}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);transition:color 0.2s;}
+.footer-links a:hover{color:var(--black);}
+
+/* ── ANIMATIONS ── */
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 24px;}
+  .nav-menu{display:none;}
+  .hamburger{display:flex;}
+
+  #home{grid-template-columns:1fr;}
+  .hero-right{height:55vw;min-height:260px;}
+  .hero-left{padding:48px 24px 40px;}
+  .scroll-hint{left:24px;}
+
+  .sec,.sec[id]{padding:60px 24px;}
+  #projects{padding:60px 24px;}
+  #about{padding:60px 24px;}
+  #contact{padding:60px 24px;grid-template-columns:1fr;gap:40px;}
+  footer{padding:24px;flex-direction:column;gap:12px;text-align:center;}
+  .footer-links{justify-content:center;}
+
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .about-photo{aspect-ratio:4/3;}
+  .g3,.g-feature{grid-template-columns:repeat(2,1fr);}
+  .g4{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:520px){
+  .g3,.g2,.g-feature,.g4{grid-template-columns:1fr;}
+  .hero-title{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#home" class="nav-name">Ibrahim Adel</a>
+  <ul class="nav-menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#projects" onclick="toggleMenu()">Projects</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Designer &amp; Builder · Houston, TX</p>
+    <h1 class="hero-title">Ibrahim<br><em>Adel</em></h1>
+    <div class="hero-line"></div>
+    <p class="hero-bio">
+      Architect and designer with over two decades of experience spanning architecture, interiors, exhibitions, outdoor structures, fabrication, and sustainable design. Every project — from brief to built reality.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Architecture</span>
+      <span class="tag">Exhibitions</span>
+      <span class="tag">Outdoor</span>
+      <span class="tag">Fabrication</span>
+      <span class="tag">Recyclature</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn">View Projects</a>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!--
+      TO ADD YOUR HERO IMAGE:
+      Replace the <div class="no-img"> block below with:
+      <img src="YOUR-IMAGE-FILE.jpg" alt="Ibrahim Adel Portfolio" style="height:100%;object-fit:cover;">
+    -->
+    <div class="no-img">
+      <div class="frame">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="2" y="6" width="16" height="11" rx="1" stroke="white" stroke-width="1"/>
+          <path d="M7 6V5a3 3 0 016 0v1" stroke="white" stroke-width="1"/>
+          <circle cx="10" cy="11.5" r="1.5" fill="white"/>
+        </svg>
+      </div>
+      <p>Replace with your best project photo</p>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Projects</h2>
+    <div class="sec-rule"></div>
+  </div>
+
+  <!-- CATEGORY 1: Architecture & Interiors -->
+  <div class="cat-block">
+    <div class="cat-label">Architecture &amp; Interiors</div>
+    <p class="cat-desc">Buildings, residences, apartments, restaurants, and interior spaces — taken from initial brief through concept, working drawings, and site supervision.</p>
+    <div class="grid g-feature" style="margin-bottom:3px;">
+      <div class="pcard">
+        <!--REPLACE: <img src="arch1.jpg" alt="Residential Building">-->
+        <div class="thumb tall t-arch">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="6" y="12" width="16" height="12" stroke="white" stroke-width="0.8"/><path d="M3 12L14 4l11 8" stroke="white" stroke-width="0.8"/><rect x="11" y="18" width="4" height="6" stroke="white" stroke-width="0.7"/></svg>
+          <p class="ph-label">Residential Building</p>
+        </div>
+        <div class="overlay">
+          <div class="o-cat">Architecture</div>
+          <div class="o-name">Residential Building</div>
+          <div class="o-loc">[City] · [Year]</div>
+        </div>
+      </div>
+      <div class="pcard">
+        <!--REPLACE: <img src="arch2.jpg" alt="Lounge Restaurant">-->
+        <div class="thumb t-arch">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="8" width="20" height="16" stroke="white" stroke-width="0.8"/><line x1="4" y1="13" x2="24" y2="13" stroke="white" stroke-width="0.7"/><rect x="10" y="16" width="8" height="8" stroke="white" stroke-width="0.7"/></svg>
+          <p class="ph-label">Lounge Restaurant</p>
+        </div>
+        <div class="overlay">
+          <div class="o-cat">Architecture</div>
+          <div class="o-name">Lounge Restaurant</div>
+          <div class="o-loc">[City] · [Year]</div>
+        </div>
+      </div>
+      <div class="pcard">
+        <!--REPLACE: <img src="interior1.jpg" alt="Modern Apartment">-->
+        <div class="thumb t-arch">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="6" width="20" height="18" stroke="white" stroke-width="0.8"/><line x1="14" y1="6" x2="14" y2="24" stroke="white" stroke-width="0.6"/><rect x="6" y="10" width="6" height="5" stroke="white" stroke-width="0.6"/></svg>
+          <p class="ph-label">Modern Apartment</p>
+        </div>
+        <div class="overlay">
+          <div class="o-cat">Interiors</div>
+          <div class="o-name">Modern Apartment</div>
+          <div class="o-loc">[City] · [Year]</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="pcard"><div class="thumb t-arch"><p class="ph-label">[Architecture Project]</p></div><div class="overlay"><div class="o-cat">Architecture</div><div class="o-name">[Project Name]</div></div></div>
+      <div class="pcard"><div class="thumb t-arch"><p class="ph-label">[Interior Project]</p></div><div class="overlay"><div class="o-cat">Interiors</div><div class="o-name">[Project Name]</div></div></div>
+      <div class="pcard"><div class="thumb t-arch"><p class="ph-label">[Architecture Project]</p></div><div class="overlay"><div class="o-cat">Architecture</div><div class="o-name">[Project Name]</div></div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORY 2: Exhibitions & Events -->
+  <div class="cat-block">
+    <div class="cat-label">Exhibitions &amp; Events</div>
+    <p class="cat-desc">Exhibition stands, event spaces, concert installations, cinema sets, and advertising structures — designed and built for companies across multiple industries.</p>
+    <div class="grid g4" style="margin-bottom:3px;">
+      <div class="pcard">
+        <!--REPLACE: <img src="exhib1.jpg" alt="Investment Company Stand">-->
+        <div class="thumb t-exhib">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="8" y="6" width="12" height="18" stroke="white" stroke-width="0.8"/><rect x="4" y="10" width="4" height="14" stroke="white" stroke-width="0.8"/><rect x="20" y="10" width="4" height="14" stroke="white" stroke-width="0.8"/><line x1="4" y1="10" x2="24" y2="10" stroke="white" stroke-width="0.7"/></svg>
+          <p class="ph-label">Investment Co. Stand</p>
+        </div>
+        <div class="overlay"><div class="o-cat">Exhibitions</div><div class="o-name">Investment Company Stand</div></div>
+      </div>
+      <div class="pcard">
+        <div class="thumb t-exhib"><p class="ph-label">Real-estate Stand</p></div>
+        <div class="overlay"><div class="o-cat">Exhibitions</div><div class="o-name">Real-estate Company Stand</div></div>
+      </div>
+      <div class="pcard">
+        <div class="thumb t-exhib"><p class="ph-label">Logistics Stand</p></div>
+        <div class="overlay"><div class="o-cat">Exhibitions</div><div class="o-name">Logistics Company Stand</div></div>
+      </div>
+      <div class="pcard">
+        <div class="thumb t-exhib"><p class="ph-label">Stock Broker Stand</p></div>
+        <div class="overlay"><div class="o-cat">Exhibitions</div><div class="o-name">Stock Broker Stand</div></div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="pcard"><div class="thumb t-exhib"><p class="ph-label">[Concert / Event]</p></div><div class="overlay"><div class="o-cat">Events</div><div class="o-name">[Event Project]</div></div></div>
+      <div class="pcard"><div class="thumb t-exhib"><p class="ph-label">[Cinema Set]</p></div><div class="overlay"><div class="o-cat">Cinema</div><div class="o-name">[Cinema Set Project]</div></div></div>
+      <div class="pcard"><div class="thumb t-exhib"><p class="ph-label">Chery Car Launch</p></div><div class="overlay"><div class="o-cat">Advertising</div><div class="o-name">Chery Car Launching</div></div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORY 3: Outdoor & Structures -->
+  <div class="cat-block">
+    <div class="cat-label">Outdoor &amp; Structures</div>
+    <p class="cat-desc">Tents, outdoor furniture, lounge spaces, and industrial structures — combining structural engineering with aesthetic design for open-air settings.</p>
+    <div class="grid g3">
+      <div class="pcard">
+        <!--REPLACE: <img src="outdoor1.jpg" alt="Tent Structure">-->
+        <div class="thumb t-out">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 22L14 6l10 16H4z" stroke="white" stroke-width="0.8"/><line x1="14" y1="6" x2="14" y2="22" stroke="white" stroke-width="0.6"/></svg>
+          <p class="ph-label">[Tent Project]</p>
+        </div>
+        <div class="overlay"><div class="o-cat">Tents</div><div class="o-name">[Tent Project Name]</div></div>
+      </div>
+      <div class="pcard">
+        <div class="thumb t-out"><p class="ph-label">Lounge Furniture</p></div>
+        <div class="overlay"><div class="o-cat">Outdoor</div><div class="o-name">Lounge Decoration &amp; Furniture</div></div>
+      </div>
+      <div class="pcard">
+        <div class="thumb t-out"><p class="ph-label">TRW Office</p></div>
+        <div class="overlay"><div class="o-cat">Industrial</div><div class="o-name">TRW Main Office</div></div>
+      </div>
+      <div class="pcard"><div class="thumb t-out"><p class="ph-label">[Outdoor Project]</p></div><div class="overlay"><div class="o-cat">Outdoor</div><div class="o-name">[Project Name]</div></div></div>
+      <div class="pcard"><div class="thumb t-out"><p class="ph-label">[Tent Project]</p></div><div class="overlay"><div class="o-cat">Tents</div><div class="o-name">[Project Name]</div></div></div>
+      <div class="pcard"><div class="thumb t-out"><p class="ph-label">[Industrial Project]</p></div><div class="overlay"><div class="o-cat">Industrial</div><div class="o-name">[Project Name]</div></div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORY 4: Production & Fabrication -->
+  <div class="cat-block">
+    <div class="cat-label">Production &amp; Fabrication</div>
+    <p class="cat-desc">3D printing, CNC fabrication, casting, light elements, prototypes, and mass production — every object here started as a design problem solved through hands-on making.</p>
+    <div class="grid g4">
+      <div class="pcard">
+        <!--REPLACE: <img src="3dprint1.jpg" alt="3D Printed Pen Holder">-->
+        <div class="thumb t-prod">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="8" y="4" width="12" height="16" rx="1" stroke="white" stroke-width="0.8"/><line x1="4" y1="20" x2="24" y2="20" stroke="white" stroke-width="0.8"/><rect x="10" y="20" width="8" height="4" stroke="white" stroke-width="0.7"/></svg>
+          <p class="ph-label">3D Printed Pen Holder</p>
+        </div>
+        <div class="overlay"><div class="o-cat">3D Printing</div><div class="o-name">3D Printed Pen Holder</div></div>
+      </div>
+      <div class="pcard"><div class="thumb t-prod"><p class="ph-label">CNC Model</p></div><div class="overlay"><div class="o-cat">CNC</div><div class="o-name">[CNC Project]</div></div></div>
+      <div class="pcard"><div class="thumb t-prod"><p class="ph-label">Light Elements · Outdoor</p></div><div class="overlay"><div class="o-cat">Light Elements</div><div class="o-name">Light Elements — Outdoor</div></div></div>
+      <div class="pcard"><div class="thumb t-prod"><p class="ph-label">Light Elements · Residential</p></div><div class="overlay"><div class="o-cat">Light Elements</div><div class="o-name">Light Elements — Residential</div></div></div>
+      <div class="pcard"><div class="thumb t-prod"><p class="ph-label">Prototype</p></div><div class="overlay"><div class="o-cat">Prototypes</div><div class="o-name">[Prototype Project]</div></div></div>
+      <div class="pcard"><div class="thumb t-prod"><p class="ph-label">Mass Production</p></div><div class="overlay"><div class="o-cat">Production</div><div class="o-name">[Production Project]</div></div></div>
+      <div class="pcard"><div class="thumb t-prod"><p class="ph-label">[3D / Cast Project]</p></div><div class="overlay"><div class="o-cat">Casting</div><div class="o-name">[Project Name]</div></div></div>
+      <div class="pcard"><div class="thumb t-prod"><p class="ph-label">[Artwork]</p></div><div class="overlay"><div class="o-cat">Artwork</div><div class="o-name">Stingy Flower</div></div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORY 5: Recycling & Artwork -->
+  <div class="cat-block">
+    <div class="cat-label">Recycling &amp; Artwork</div>
+    <p class="cat-desc">The Recyclature project transforms discarded plastic bottles into functional furniture — finalist at an international design innovation contest, Italy 2021. Open to academic and industry collaboration.</p>
+    <div class="grid g2">
+      <div class="pcard">
+        <!--REPLACE: <img src="recyclature1.jpg" alt="Recyclature">-->
+        <div class="thumb tall t-rec">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4C12 4 9 7 9 11c0 5 7 17 7 17s7-12 7-17c0-4-3-7-7-7z" stroke="white" stroke-width="0.8"/><circle cx="16" cy="11" r="3" stroke="white" stroke-width="0.8"/></svg>
+          <p class="ph-label">Recyclature — Bottle-frame furniture prototype</p>
+        </div>
+        <div class="overlay">
+          <div class="o-cat">Recyclature · Finalist Italy 2021</div>
+          <div class="o-name">Furniture from Recycled Plastic Bottles</div>
+          <div class="o-loc">Cairo / Houston · Ongoing</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr;gap:3px;">
+        <div class="pcard"><div class="thumb t-rec"><p class="ph-label">Recyclature prototype 2</p></div><div class="overlay"><div class="o-cat">Recyclature</div><div class="o-name">[Prototype Name]</div></div></div>
+        <div class="pcard"><div class="thumb t-rec"><p class="ph-label">Recyclature prototype 3</p></div><div class="overlay"><div class="o-cat">Recyclature</div><div class="o-name">[Prototype Name]</div></div></div>
+        <div class="pcard"><div class="thumb t-rec"><p class="ph-label">Artwork — Stingy Flower</p></div><div class="overlay"><div class="o-cat">Artwork</div><div class="o-name">Stingy Flower</div></div></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">About</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-photo">
+      <!--REPLACE: <img src="your-photo.jpg" alt="Ibrahim Adel">-->
+      <div class="ph-frame">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" stroke="white" stroke-width="0.8"/><path d="M3 19c0-4 3.6-7 8-7s8 3 8 7" stroke="white" stroke-width="0.8"/></svg>
+      </div>
+      <p>Replace with your photo</p>
+    </div>
+    <div class="about-text">
+      <p class="role">Architect · Designer · Builder</p>
+      <h2>Ibrahim Adel</h2>
+      <p>I am a versatile architect with over two decades of experience across design and construction. My work spans architecture, interiors, exhibitions, outdoor structures, fabrication, and sustainable design — always moving between the drawing board and the construction site.</p>
+      <p>I take full responsibility for every project from initial brief to built reality: concept design, design development, working drawings, workshop coordination, fabrication planning, and site management.</p>
+      <p>Currently based in Houston, TX and open to design and construction projects worldwide. Also developing the Recyclature project — a design system that transforms discarded plastic bottles into functional furniture.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="s-num">20+</div><div class="s-label">Years Experience</div></div>
+        <div class="stat"><div class="s-num">5</div><div class="s-label">Disciplines</div></div>
+        <div class="stat"><div class="s-num">2</div><div class="s-label">Countries</div></div>
+        <div class="stat"><div class="s-num">50+</div><div class="s-label">Projects Built</div></div>
+      </div>
+      <div class="skills-row">
+        <span class="skill-tag">Architecture</span>
+        <span class="skill-tag">Interiors</span>
+        <span class="skill-tag">Revit</span>
+        <span class="skill-tag">ArchiCAD</span>
+        <span class="skill-tag">BIM</span>
+        <span class="skill-tag">3ds Max</span>
+        <span class="skill-tag">AutoCAD</span>
+        <span class="skill-tag">3D Printing</span>
+        <span class="skill-tag">CNC</span>
+        <span class="skill-tag">Site Management</span>
+      </div>
+      <div class="award-block">
+        <div class="a-year">2021 · International Design Contest, Italy</div>
+        <div class="a-text">Finalist nomination for the Recyclature innovation project — furniture fabricated from discarded plastic bottles.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="sec">
+  <div class="contact-left">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Contact</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <p>Interested in working together, discussing a project, or learning more about the Recyclature research? I would love to hear from you.</p>
+    <div class="contact-links">
+      <div class="clink">
+        <div>
+          <div class="cl-type">Mobile / WhatsApp</div>
+          <div class="cl-label">+1 346-634-9457</div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </div>
+      <div class="clink">
+        <div>
+          <div class="cl-type">Email</div>
+          <div class="cl-label">Arch.Ibrahim.Abdelkawy@gmail.com</div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </div>
+      <a href="https://www.behance.net/Ibrahim-Abdelkawy" target="_blank" class="clink">
+        <div>
+          <div class="cl-type">Behance</div>
+          <div class="cl-label">behance.net/Ibrahim-Abdelkawy</div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <a href="https://ibrahimabdelkawy.wixsite.com/architect" target="_blank" class="clink">
+        <div>
+          <div class="cl-type">Previous Portfolio</div>
+          <div class="cl-label">Wix Portfolio</div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <div class="clink">
+        <div>
+          <div class="cl-type">Location</div>
+          <div class="cl-label">Houston, TX, USA</div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h3>Send a message</h3>
+    <div class="form-group">
+      <label>Your name</label>
+      <input type="text" placeholder="Name">
+    </div>
+    <div class="form-group">
+      <label>Email address</label>
+      <input type="email" placeholder="email@example.com">
+    </div>
+    <div class="form-group">
+      <label>Subject</label>
+      <input type="text" placeholder="Project enquiry / Collaboration">
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell me about your project..."></textarea>
+    </div>
+    <button class="form-submit" onclick="sendMsg()">Send Message →</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-name">Ibrahim Adel</span>
+  <span class="footer-copy">© 2025 · All rights reserved</span>
+  <div class="footer-links">
+    <a href="https://www.behance.net/Ibrahim-Abdelkawy" target="_blank">Behance</a>
+    <a href="mailto:Arch.Ibrahim.Abdelkawy@gmail.com">Email</a>
+    <a href="tel:+13466349457">Call</a>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  var m=document.getElementById('mobileNav');
+  m.classList.toggle('open');
+}
+
+function sendMsg(){
+  var name=document.querySelector('.contact-right input[type=text]').value;
+  var email=document.querySelector('.contact-right input[type=email]').value;
+  var msg=document.querySelector('.contact-right textarea').value;
+  if(!name||!email||!msg){alert('Please fill in all fields.');return;}
+  var mailto='mailto:Arch.Ibrahim.Abdelkawy@gmail.com'
+    +'?subject=Portfolio Enquiry from '+encodeURIComponent(name)
+    +'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+msg);
+  window.location.href=mailto;
+}
+
+// Fade in on scroll
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='none';
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.cat-block,.about-grid,.contact-left,.contact-right').forEach(function(el){
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity 0.7s ease, transform 0.7s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
